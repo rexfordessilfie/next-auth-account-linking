@@ -12,6 +12,8 @@ import { useToast } from "@/components/Toast";
 import { AccountLinks, providers } from "@/components/AccountLinks";
 
 const REPO_URL = "https://github.com/rexfordessilfie/next-auth-account-linking";
+const BETTER_AUTH_URL =
+  "https://www.better-auth.com/docs/concepts/users-accounts#account-linking";
 
 // Remembers which provider we left for, to confirm it once we are back
 const PENDING_KEY = "account-linking:pending";
@@ -139,6 +141,19 @@ export default function Home({
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
+
+      <aside
+        aria-label="Project status"
+        className="w-full border-b border-hairline bg-surface-raised"
+      >
+        <p className="mx-auto max-w-[800px] px-5 py-3 text-[13px] leading-5 text-ink-subtle sm:px-8">
+          Account linking is now built into{" "}
+          <a href={BETTER_AUTH_URL} className="text-link font-medium">
+            Better Auth
+          </a>
+          . This demo stays up as a reference for NextAuth.js apps.
+        </p>
+      </aside>
 
       <header className="w-full border-b border-hairline">
         <div className="mx-auto flex h-16 max-w-[800px] items-center justify-between gap-4 px-5 text-sm sm:h-20 sm:px-8">
