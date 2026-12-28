@@ -3,25 +3,46 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  color-scheme: light dark;
+
+  --surface: #fcfcfc;
+  --surface-raised: #ffffff;
+  --ink: #010101;
+  --ink-subtle: #515151;
+  --ink-muted: #6b6b6b;
+  --hairline: #ebebeb;
+  --unlinked: #b8b8b8;
+  --accent: #0258ff;
+  --success: #0b7a3b;
+  --danger: #c4281c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --surface: #101010;
+    --surface-raised: #1a1a1a;
+    --ink: #f0f0f0;
+    --ink-subtle: #a0a0a0;
+    --ink-muted: #8a8a8a;
+    --hairline: #242424;
+    --unlinked: #5a5a5a;
+    --accent: #3f8ff9;
+    --success: #7ccf95;
+    --danger: #ff8a80;
   }
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: var(--ink);
+  background: var(--surface);
+}
+
+@layer components {
+  .focus-ring {
+    @apply rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent;
+  }
+
+  .text-link {
+    @apply focus-ring text-ink underline decoration-unlinked decoration-1 underline-offset-4 transition-colors duration-150 hover:decoration-ink motion-reduce:transition-none;
+  }
 }
