@@ -1,5 +1,10 @@
 # next-auth-account-linking demo
 
+> [!IMPORTANT]
+> This project is no longer maintained. [Better Auth](https://www.better-auth.com/docs/concepts/users-accounts#account-linking) has account linking built in, and is the better choice for new projects. This demo remains as a reference for existing NextAuth.js v4 apps.
+>
+> If you copied `findAccount` from `src/lib/crud/index.ts` before December 28, 2026, update it. The earlier version matched accounts by provider only, so it could sign a user in to someone else's account.
+
 This project demonstrates an approach for supporting ["one user, multiple account providers"](https://github.com/nextauthjs/next-auth/discussions/1702#discussioncomment-5995307) with [NextAuth.js](https://next-auth.js.org/).
 
 > Note: You can find the App Router implementation of this on this branch: [`app-router`](https://github.com/rexfordessilfie/next-auth-account-linking/tree/app-router)
