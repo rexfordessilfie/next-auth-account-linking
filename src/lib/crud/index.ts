@@ -2,7 +2,7 @@ import { createInsertSchema } from "drizzle-zod";
 import { accounts, users } from "../db/schema";
 import { z } from "zod";
 import { db } from "../db/db";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 // Zod schemas, primarily being used just for type inference
 const insertUserSchema = createInsertSchema(users);
@@ -36,8 +36,14 @@ export const findAccount = async (params: IAccountFind) => {
   const result = await db
     .select()
     .from(accounts)
-    .where(eq(accounts.providerAccountId, params.providerAccountId))
-    .where(eq(accounts.provider, params.provider));
+    .where(
+      // Must be a single `where`: chaining a second one replaces the first,
+      // which would match any user's account for the provider
+      and(
+        eq(accounts.provider, params.provider),
+        eq(accounts.providerAccountId, params.providerAccountId),
+      ),
+    );
 
   return result.length ? result[0] : null;
 };
